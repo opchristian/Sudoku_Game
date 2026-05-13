@@ -41,7 +41,7 @@ flowchart TB
         Tests["SudokuTests.main"]
     end
 
-    subgraph Core["Core model"]
+    subgraph Core["Core Sudoku Logic"]
         SudokuClass["Sudoku"]
         Board["Board"]
         Cell["Cell"]
@@ -65,9 +65,11 @@ flowchart TB
 
     Board --> Files
 
-    SudokuClass -->|"solve(): stack DFS + backtracking"| Board
+    SudokuClass -->|"Solver: stack-based DFS + backtracking"| Board
     Board -->|"validValue(), set(), value()"| Cell
 ```
+
+The program starts from `Sudoku.main` or `SudokuTests.main`. `Sudoku` coordinates the solving process, `Board` manages the 9x9 grid and checks whether moves are valid, and `Cell` represents each individual square. Puzzle files such as `board1.txt` and `board2.txt` provide the starting board. If visualization is enabled, `LandscapeDisplay` renders the board while the solver runs.
 
 ---
 
